@@ -67,12 +67,10 @@
     .logo-sm { width: 28px; height: 28px; }
     .logo-md { width: 38px; height: 38px; }
     .logo-lg { width: 46px; height: 46px; }
-    /* white variant for teal / black surfaces */
     .logo-invert svg [fill]:not([fill="none"]) { fill: #FFFFFF !important; }
     .logo-invert svg [stroke]:not([stroke="none"]) { stroke: #FFFFFF !important; }
     .logo-invert svg [style*="fill:"]:not([style*="fill:none"]) { fill: #FFFFFF !important; }
     .logo-invert svg [style*="stroke:"]:not([style*="stroke:none"]) { stroke: #FFFFFF !important; }
-    /* fallback if fetch fails: mask silhouette in white */
     .logo-fallback-mask {
       background: #FFFFFF;
       -webkit-mask: url('./favicon.svg') center / contain no-repeat;
@@ -151,7 +149,7 @@
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: .06em;
       text-transform: uppercase;
       text-decoration: none;
       padding: 14px 26px;
@@ -421,7 +419,9 @@
     .quiz-hero { background: var(--teal); color: var(--white); padding: 52px 20px 46px; overflow: hidden; }
     .qh-inner { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
     .qh-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--white); color: var(--teal-d2);
       border-radius: 999px;
       font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
@@ -429,6 +429,7 @@
       transform: rotate(-1.5deg);
       margin-bottom: 16px;
     }
+    .qh-badge .ico { width: 15px; height: 15px; color: var(--teal); }
     .qh-title { font-size: clamp(2rem, 6.4vw, 3.4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.02; margin-bottom: 10px; }
     .qh-sub { font-weight: 600; color: var(--teal-l5); max-width: 52ch; }
     .qh-sticker {
@@ -441,7 +442,7 @@
       transform: rotate(6deg);
       padding: 20px;
     }
-    .qh-sticker .logo-slot { width: 100%; height: 100%; }
+    .qh-sticker .ico { width: 100%; height: 100%; color: var(--white); }
 
     .progress-wrap {
       position: sticky; top: 62px; z-index: 50;
@@ -450,6 +451,13 @@
       padding: 12px 18px;
     }
     .progress-inner { max-width: 840px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+    .progress-chip {
+      width: 30px; height: 30px; flex-shrink: 0;
+      background: var(--black);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .progress-chip .ico { width: 17px; height: 17px; color: var(--white); }
     .progress-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0; }
     .progress-bar { flex: 1; height: 12px; background: var(--teal-l4); border: 1.5px solid var(--black); border-radius: 999px; overflow: hidden; }
     .progress-fill {
@@ -581,7 +589,7 @@
       display: flex; align-items: center; justify-content: center;
       transform: rotate(-4deg);
     }
-    .score-sticker b { font-size: 2.4rem; font-weight: 900; line-height: 1; }
+    .score-sticker .ico { width: 40px; height: 40px; color: var(--teal-l2); }
     .score-of { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-d2); }
     .result-title { font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin-top: 8px; }
 
@@ -679,7 +687,7 @@
     function icon(name) { return '<span class="ico">' + (ICONS[name] || '') + '</span>'; }
 
     /* ---------- logo loader: inlines favicon.svg, white variant via CSS ---------- */
-    let LOGO_TEXT = null; // null = loading, false = failed, string = svg markup
+    let LOGO_TEXT = null;
     function cleanSVG(t) {
       t = t.replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<!--[\s\S]*?-->/g, '');
       t = t.replace(/<svg\b[^>]*>/, m => m.replace(/\s(width|height)="[^"]*"/g, ''));
@@ -980,16 +988,17 @@
         <header class="quiz-hero halftone">
           <div class="qh-inner">
             <div>
-              <span class="qh-badge">${data.badge}</span>
+              <span class="qh-badge">${icon(data.iconKey)}${data.badge}</span>
               <h1 class="qh-title"><span class="wavy-light">${data.title}</span></h1>
               <p class="qh-sub">${data.subtitle}</p>
             </div>
-            <div class="qh-sticker">${logo('white', '')}</div>
+            <div class="qh-sticker">${icon(data.iconKey)}</div>
           </div>
         </header>
 
         <div class="progress-wrap">
           <div class="progress-inner">
+            <span class="progress-chip">${icon(data.iconKey)}</span>
             <span class="progress-label" id="progressText">0 / ${total} answered</span>
             <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
           </div>
@@ -1012,7 +1021,7 @@
             <span class="result-stamp">SOTW 19</span>
             <span class="sec-kicker">Your result</span>
             <div class="score-row">
-              <div class="score-sticker"><b id="scoreNum">0</b></div>
+              <div class="score-sticker">${icon(data.iconKey)}</div>
               <span class="score-of">out of ${total} correct</span>
             </div>
             <h2 class="result-title" id="resultTitle"></h2>
