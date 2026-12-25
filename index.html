@@ -7,6 +7,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <script type="text/javascript">
+    // Single Page Apps for GitHub Pages
+    (function(l) {
+      if (l.search[1] === '/' ) {
+        var decoded = l.search.slice(1).split('&').map(function(s) { 
+          return s.replace(/~and~/g, '&')
+        }).join('?');
+        window.history.replaceState(null, null,
+          l.pathname.slice(0, -1) + decoded + l.hash
+        );
+      }
+    }(window.location))
+  </script>
+
   <style>
     :root {
       --teal-dark: #063d3d;
@@ -187,10 +202,11 @@
 
   <script>
     const QUIZ_DATA = {
-      clinical: {
+      clinical_pharmacy: {
         title: "Clinical Pharmacy Challenge",
         badge: "Track 3: Patients. Care. Precision.",
         subtitle: "Test your clinical decision-making skills across 5 case-based questions.",
+        icon: "⚕️",
         questions: [
           { question: "Which parameter is most critical to monitor when adjusting vancomycin dosing in a hospitalized patient?", options: ["Serum sodium and potassium", "Area under the curve to MIC ratio (AUC/MIC) and renal function", "International Normalized Ratio (INR)", "Fasting blood glucose"], correctIndex: 1, explanation: "Vancomycin efficacy and nephrotoxicity risk are best guided by AUC/MIC monitoring alongside serum creatinine and kidney function." },
           { question: "A patient on warfarin starts trimethoprim-sulfamethoxazole. What is the primary clinical concern?", options: ["Reduced warfarin absorption in the GI tract", "Increased INR and bleeding risk due to CYP2C9 inhibition and gut flora changes", "Acute hypertensive crisis", "Decreased platelet production only"], correctIndex: 1, explanation: "Trimethoprim-sulfamethoxazole can potentiate warfarin's anticoagulant effect, elevating INR and bleeding risk; closer INR monitoring is required." },
@@ -204,10 +220,11 @@
           low: { title: "ولا يهمك خالص! 💚", html: "<p>ولا يهمك خالص! 💚 كلنا بنبدأ من نقطة معينة.</p><p>علشان كده جهزنالك في الـ LMS محتوى يعرّفك بالـ Clinical Pharmacy من البداية، ويساعدك تفهم المجال ودور الـ Clinical Pharmacist قبل ما تبدأ تجربة المؤتمر.</p><p>مش مطلوب تكون عارف كل حاجة من دلوقتي، المهم إنك عندك فضول تكتشف!</p>" }
         }
       },
-      industry: {
+      industrial_pharmacy: {
         title: "Industry (Industrial Pharmacy)",
         badge: "Pre-Track Challenge",
         subtitle: "Quality. Safety. Production.",
+        icon: "🏭",
         questions: [
           { question: "Which department checks that every medicine meets quality standards before it is sold?", options: ["Marketing", "Quality Assurance (QA)", "Sales"], correctIndex: 1, explanation: "QA ensures every batch follows Good Manufacturing Practice (GMP) and is safe." },
           { question: "What does GMP stand for in a pharmaceutical factory?", options: ["General Medical Plan", "Good Manufacturing Practice", "Global Market Price"], correctIndex: 1, explanation: "GMP is the international standard for making medicines safely and consistently." },
@@ -225,15 +242,16 @@
         title: "Cosmetics (Formulation Science)",
         badge: "Science. Formulation. Beauty.",
         subtitle: "Discover the science behind beauty and skincare formulations.",
+        icon: "💄",
         questions: [
-          { question: "Which ingredient helps mix oil and water together in a cream?", options: ["Preservative", "Emulsifier", "Perfume"], correctIndex: 1, explanation: "" },
-          { question: "What does SPF mainly measure in sunscreen?", options: ["Protection from UVB rays", "Protection from dust", "How long it smells good"], correctIndex: 0, explanation: "" },
-          { question: "Why are preservatives added to cosmetic products?", options: ["To add more foam", "To prevent bacteria and mold growth", "To change the color"], correctIndex: 1, explanation: "" },
-          { question: "Which famous ingredient is known for holding water to hydrate the skin?", options: ["Hyaluronic Acid", "Acetone", "Alcohol"], correctIndex: 0, explanation: "" },
-          { question: "Which test checks if a cosmetic product stays safe and unchanged over time?", options: ["Price Test", "Stability Test", "Ad Test"], correctIndex: 1, explanation: "" }
+          { question: "Which ingredient helps mix oil and water together in a cream?", options: ["Preservative", "Emulsifier", "Perfume"], correctIndex: 1, explanation: "Emulsifiers reduce surface tension, allowing oil and water to mix and form a stable emulsion." },
+          { question: "What does SPF mainly measure in sunscreen?", options: ["Protection from UVB rays", "Protection from dust", "How long it smells good"], correctIndex: 0, explanation: "SPF (Sun Protection Factor) specifically measures protection against UVB rays, which cause sunburn." },
+          { question: "Why are preservatives added to cosmetic products?", options: ["To add more foam", "To prevent bacteria and mold growth", "To change the color"], correctIndex: 1, explanation: "Preservatives inhibit microbial growth, ensuring the product remains safe and stable throughout its shelf life." },
+          { question: "Which famous ingredient is known for holding water to hydrate the skin?", options: ["Hyaluronic Acid", "Acetone", "Alcohol"], correctIndex: 0, explanation: "Hyaluronic acid is a powerful humectant that can hold up to 1000 times its weight in water." },
+          { question: "Which test checks if a cosmetic product stays safe and unchanged over time?", options: ["Price Test", "Stability Test", "Ad Test"], correctIndex: 1, explanation: "Stability testing ensures the product maintains its physical, chemical, and microbiological integrity over time." }
         ],
         feedback: {
-          high: { title: "بطل SOTW 🔥", html: `<p>ممتاز! انضم لـ SOTW LMS دلوقتي وتواصل مع Chatbot Mentor والمحاضرين.</p>` },
+          high: { title: "بطل SOTW 🔥", html: `<p>ممتاز! واضح إن عندك فهم قوي لعلم التركيبات التجميلية.</p><p>انضم لـ SOTW LMS دلوقتي وتواصل مع Chatbot Mentor والمحاضرين علشان تطور معرفتك أكتر.</p>` },
           mid: { title: "شاطر جدًا! 👋", html: `<p>عندك بداية كويسة، ولسه فيه حاجات كتير تستحق تكتشفها!</p><p>من خلال SOTW 19 هتقدر تطور فهمك لـ Cosmetics Formulation، وتتعرف على جوانب عملية من المجال وتطبيقاته.</p>` },
           low: { title: "مستكشف صاعد ✨", html: `<p>عالم الكوزمتكس أكبر مما تتخيل! ابدأ من الصفر مع SOTW LMS واكتشف أساسيات التركيبات التجميلية.</p>` }
         }
@@ -242,6 +260,7 @@
         title: "Marketing & Sales",
         badge: "Strategy. Growth. Impact.",
         subtitle: "Test your knowledge of pharmaceutical marketing and sales strategies.",
+        icon: "📈",
         questions: [
           { question: "What is the primary goal of pharmaceutical marketing?", options: ["To manufacture drugs", "To communicate product value to healthcare professionals and patients", "To conduct clinical trials"], correctIndex: 1, explanation: "Marketing focuses on communicating the value, efficacy, and safety of products to the target audience." },
           { question: "Who is typically the primary target audience for prescription drug marketing?", options: ["Patients directly", "Healthcare Professionals (HCPs)", "Insurance companies only"], correctIndex: 1, explanation: "While DTC (Direct-to-Consumer) exists, HCPs are the primary target for prescription medications." },
@@ -250,9 +269,9 @@
           { question: "What is 'Detailing' in pharma sales?", options: ["Designing drug packaging", "Providing detailed product information to HCPs", "Cleaning the pharmacy shelves"], correctIndex: 1, explanation: "Detailing is the process of educating HCPs about a drug's benefits, risks, and usage." }
         ],
         feedback: {
-          high: { title: "Marketing Guru 📈", html: `<p>ممتاز! عندك فهم قوي للـ Marketing. مستعد تاخد خطوة أكبر مع SOTW؟</p>` },
-          mid: { title: "شاطر جدًا! 💼", html: `<p>بداية ممتازة! SOTW هيساعدك تفهم استراتيجيات الـ Marketing بشكل عملي.</p>` },
-          low: { title: "بداية الطريق 🚀", html: `<p>عالم الـ Pharma Marketing واسع ومثير! ابدأ معانا في SOTW واعرف كل حاجة.</p>` }
+          high: { title: "Marketing Guru 📈", html: `<p>ممتاز! عندك فهم قوي للـ Pharma Marketing. SOTW هيساعدك تنقل معرفتك لمستوى تاني.</p>` },
+          mid: { title: "شاطر جدًا! 💼", html: `<p>بداية ممتازة! SOTW هيساعدك تفهم استراتيجيات الـ Marketing بشكل عملي وتطبيقاتها في السوق المصري.</p>` },
+          low: { title: "بداية الطريق 🚀", html: `<p>عالم الـ Pharma Marketing واسع ومثير! ابدأ معانا في SOTW واعرف كل حاجة عن الـ Sales والـ Marketing.</p>` }
         }
       }
     };
@@ -293,7 +312,7 @@
           <div class="benefits-grid" style="margin-top: 20px;">
             ${Object.entries(QUIZ_DATA).map(([key, data]) => `
               <a href="#" class="benefit-card track-card" data-track="${key}">
-                <div class="benefit-icon">🎯</div>
+                <div class="benefit-icon">${data.icon || '🎯'}</div>
                 <h3>${data.title}</h3>
                 <p>${data.subtitle}</p>
               </a>
@@ -313,8 +332,11 @@
     }
 
     function navigateTo(track) {
-      // Use query parameters for safe GitHub Pages routing
-      const newUrl = `${window.location.pathname}?track=${track}`;
+      // Use path segments for clean URLs
+      const baseUrl = window.location.pathname.endsWith('/') 
+        ? window.location.pathname 
+        : window.location.pathname + '/';
+      const newUrl = baseUrl + track;
       window.history.pushState({track}, '', newUrl);
       renderQuiz(track);
     }
@@ -394,7 +416,8 @@
       `;
 
       document.getElementById('backBtn').addEventListener('click', () => {
-        window.history.pushState({}, '', window.location.pathname);
+        const baseUrl = window.location.pathname.split('/').slice(0, -1).join('/');
+        window.history.pushState({}, '', baseUrl + '/');
         renderHome();
       });
 
