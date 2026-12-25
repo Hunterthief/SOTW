@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOTW 19 | Step On The Way</title>
+  <title>SOTW 19 | Step On The Way — EPSF Alexandria</title>
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="shortcut icon" href="./favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <script type="text/javascript">
     // Single Page Apps for GitHub Pages
@@ -28,728 +28,605 @@
 
   <style>
     :root {
+      /* Brand sheet: PANTONE 320 C + tints/shades */
       --teal: #008080;
-      --teal-50: #F0F9F9;
-      --teal-100: #D4EDED;
-      --teal-200: #A8DADA;
-      --teal-300: #66B8B8;
-      --teal-600: #006D6D;
-      --teal-700: #004D4D;
-      --white: #ffffff;
-      --bg: #F7FAFA;
-      --text: #1A3333;
-      --muted: #5C7575;
-      --border: #E3EDED;
-      --shadow-sm: 0 2px 8px rgba(0, 128, 128, 0.06);
-      --shadow-md: 0 8px 30px rgba(0, 128, 128, 0.08);
-      --shadow-lg: 0 16px 50px rgba(0, 128, 128, 0.12);
-      --radius-sm: 14px;
-      --radius-md: 22px;
-      --radius-lg: 32px;
-      --radius-xl: 48px;
+      --teal-l1: #339999;
+      --teal-l2: #66B3B3;
+      --teal-l3: #99CCCC;
+      --teal-l4: #CCE6E6;
+      --teal-l5: #E6F2F2;
+      --teal-d1: #006666;
+      --teal-d2: #004D4D;
+      --teal-d3: #003333;
+      --teal-d4: #001A1A;
+      --black: #000000;
+      --white: #FFFFFF;
+      --paper: #F2F4F5;
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --shadow-soft: 0 12px 28px rgba(0, 51, 51, 0.12);
+      --shadow-pop: 0 5px 0 var(--black);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Montserrat', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--black);
       line-height: 1.6;
       font-weight: 500;
     }
+    ::selection { background: var(--teal); color: var(--white); }
+    .ar { font-family: 'Cairo', 'Montserrat', sans-serif; }
 
-    ::selection { background: var(--teal-200); color: var(--teal-700); }
-
-    /* ---------- NAV ---------- */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(247, 250, 250, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .nav-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .backlink {
-      background: none;
-      border: none;
-      color: var(--teal);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 999px;
-      transition: background 0.15s ease;
-    }
-    .backlink:hover { background: var(--teal-100); }
-    .brand {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .nav-tag {
-      background: var(--teal-100);
-      color: var(--teal-700);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 6px 12px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    /* ---------- HOME HERO ---------- */
-    .hero {
-      position: relative;
-      padding: 72px 20px 96px;
-      overflow: hidden;
-      background: linear-gradient(160deg, var(--teal-50) 0%, var(--bg) 60%);
-    }
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(50px);
-      opacity: 0.55;
+    /* ---------- shared campaign bits ---------- */
+    .halftone { position: relative; }
+    .halftone::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.20) 1.6px, transparent 1.6px);
+      background-size: 18px 18px;
       pointer-events: none;
     }
-    .blob-1 {
-      width: 420px; height: 420px;
-      background: var(--teal-200);
-      top: -120px; right: -80px;
+    .halftone-dark::after {
+      background-image: radial-gradient(rgba(0,51,51,0.14) 1.6px, transparent 1.6px);
     }
-    .blob-2 {
-      width: 320px; height: 320px;
-      background: var(--teal-100);
-      bottom: -100px; left: -60px;
-    }
-    .hero-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .eyebrow {
+
+    .stamp {
       display: inline-block;
-      background: var(--white);
-      color: var(--teal);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 8px 16px;
+      border: 2px dashed currentColor;
       border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 7vw, 4rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      color: var(--teal-700);
-      margin-bottom: 18px;
-    }
-    .hero h1 .accent {
-      color: var(--teal);
-      font-style: italic;
-      font-weight: 700;
-    }
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 48ch;
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .hero-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-    .hero-card-label {
+      padding: 7px 16px;
       font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 10px;
-    }
-    .hero-card-title {
-      font-size: 1.4rem;
       font-weight: 800;
-      color: var(--teal-700);
-      margin-bottom: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transform: rotate(-2.5deg);
     }
-    .mini-steps {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      height: 90px;
-      margin-bottom: 14px;
-    }
-    .mini-steps i {
-      flex: 1;
-      background: linear-gradient(180deg, var(--teal-200), var(--teal));
-      border-radius: 10px 10px 4px 4px;
-      display: block;
-    }
-    .mini-steps i:nth-child(1) { height: 35%; }
-    .mini-steps i:nth-child(2) { height: 55%; }
-    .mini-steps i:nth-child(3) { height: 75%; }
-    .mini-steps i:nth-child(4) { height: 100%; }
-    .hero-card-caption { font-size: 0.85rem; color: var(--muted); }
 
-    /* ---------- BUTTONS ---------- */
+    .tape {
+      position: absolute;
+      width: 84px; height: 24px;
+      background: var(--teal-l3);
+      opacity: 0.9;
+      border-radius: 3px;
+      top: -12px; left: 26px;
+      transform: rotate(-5deg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.10);
+      z-index: 3;
+    }
+
+    .wavy-light {
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='9' viewBox='0 0 36 9'><path d='M0 6 Q 9 0 18 6 T 36 6' fill='none' stroke='%2399CCCC' stroke-width='3.4' stroke-linecap='round'/></svg>") bottom left repeat-x;
+      background-size: 36px 9px;
+      padding-bottom: 12px;
+    }
+    .wavy-dark {
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='9' viewBox='0 0 36 9'><path d='M0 6 Q 9 0 18 6 T 36 6' fill='none' stroke='%23008080' stroke-width='3.4' stroke-linecap='round'/></svg>") bottom left repeat-x;
+      background-size: 36px 9px;
+      padding-bottom: 12px;
+    }
+
+    .zigzag {
+      height: 14px;
+      background:
+        linear-gradient(-45deg, var(--black) 7px, transparent 0),
+        linear-gradient(45deg, var(--black) 7px, transparent 0);
+      background-size: 14px 14px;
+      background-repeat: repeat-x;
+      background-position: bottom left;
+    }
+    .zigzag-flip { transform: rotate(180deg); }
+
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      border: none;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 14px 26px;
+      gap: 10px;
+      border: 2px solid var(--black);
       border-radius: 999px;
-      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      padding: 14px 26px;
+      cursor: pointer;
+      box-shadow: var(--shadow-pop);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .btn-primary {
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 0 6px 0 var(--black); }
+    .btn:active { transform: translate(0, 3px); box-shadow: 0 2px 0 var(--black); }
+    .btn-teal { background: var(--teal); color: var(--white); }
+    .btn-white { background: var(--white); color: var(--black); }
+    .btn-outline-w { background: transparent; color: var(--white); border-color: var(--white); box-shadow: 0 5px 0 rgba(255,255,255,0.35); }
+    .btn-outline-w:hover { box-shadow: 0 6px 0 rgba(255,255,255,0.45); }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--white);
+      border-bottom: 2px solid var(--black);
+    }
+    .nav-inner {
+      max-width: 1060px; margin: 0 auto;
+      padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .logo-mark {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: var(--teal);
+      border: 2px solid var(--black);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-mark svg { display: block; }
+    .brand-name { font-weight: 900; font-size: 0.95rem; letter-spacing: -0.01em; white-space: nowrap; }
+    .brand-name small { display: block; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; color: var(--teal-d1); }
+    .backlink {
+      background: var(--teal-l5);
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em;
+      padding: 7px 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--black);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .backlink:hover { transform: translate(-1px,-1px); box-shadow: 0 4px 0 var(--black); }
+    .nav-tag {
+      background: var(--black); color: var(--white);
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em;
+      padding: 7px 14px; border-radius: 999px; flex-shrink: 0;
+    }
+
+    /* ---------- home hero ---------- */
+    .hero {
       background: var(--teal);
       color: var(--white);
-      box-shadow: 0 8px 20px rgba(0, 128, 128, 0.25);
+      padding: 64px 20px 84px;
+      overflow: hidden;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 128, 128, 0.32); }
-    .btn-ghost {
-      background: var(--white);
-      color: var(--teal);
-      border: 1.5px solid var(--teal-200);
+    .hero-inner {
+      max-width: 1060px; margin: 0 auto;
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px; align-items: center;
     }
-    .btn-ghost:hover { background: var(--teal-50); transform: translateY(-2px); }
-
-    /* ---------- TRACK GRID ---------- */
-    .section {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 64px 20px;
-    }
-    .section-head {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-    .section-eyebrow {
-      display: inline-block;
-      background: var(--teal-100);
-      color: var(--teal-700);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+    .hero .stamp { color: var(--white); margin-bottom: 20px; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7.5vw, 4.6rem);
+      font-weight: 900;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      margin-bottom: 18px;
+    }
+    .hero h1 .num {
+      color: transparent;
+      -webkit-text-stroke: 2.5px var(--white);
+    }
+    @supports not (-webkit-text-stroke: 1px #000) { .hero h1 .num { color: var(--teal-l4); } }
+    .hero-sub { font-size: 1.02rem; font-weight: 600; color: var(--teal-l5); max-width: 46ch; margin-bottom: 14px; }
+    .hero-ar {
+      display: inline-block;
+      background: var(--black); color: var(--white);
+      border-radius: var(--r-sm);
+      padding: 8px 16px;
+      font-size: 1rem; font-weight: 800;
+      transform: rotate(-1.5deg);
+      margin-bottom: 26px;
+      direction: rtl;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; position: relative; }
+    .doodle-arrow {
+      position: absolute;
+      right: -70px; top: -34px;
+      width: 92px; height: 74px;
+      color: var(--white);
+      transform: rotate(8deg);
+      pointer-events: none;
+    }
+
+    .polaroids { position: relative; height: 300px; }
+    .polaroid {
+      position: absolute;
+      width: 168px;
+      background: var(--white);
+      color: var(--black);
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      padding: 10px 10px 8px;
+      box-shadow: 0 14px 30px rgba(0, 26, 26, 0.30);
+    }
+    .polaroid .ph {
+      height: 92px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+    .ph-a { background: var(--teal-l3); }
+    .ph-b { background: var(--black); }
+    .ph-c { background: var(--teal-d2); }
+    .polaroid figcaption { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; padding-bottom: 4px; }
+    .pol-1 { top: 6px; left: 4%; transform: rotate(-7deg); z-index: 2; }
+    .pol-2 { top: 66px; right: 2%; transform: rotate(5deg); z-index: 3; }
+    .pol-3 { top: 158px; left: 16%; transform: rotate(-2deg); z-index: 4; }
+
+    /* ---------- stats band ---------- */
+    .stats { background: var(--white); border-bottom: 2px solid var(--black); }
+    .stats-inner {
+      max-width: 1060px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 30px 18px;
+    }
+    .stat { text-align: center; padding: 6px 10px; }
+    .stat + .stat { border-left: 2px dashed var(--teal-l3); }
+    .stat b {
+      display: block;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900; color: var(--teal);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .stat span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-d2); }
+
+    /* ---------- sections ---------- */
+    .section { max-width: 1060px; margin: 0 auto; padding: 64px 20px; }
+    .sec-kicker {
+      display: inline-block;
+      background: var(--black); color: var(--white);
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px;
       margin-bottom: 14px;
     }
-    .section-title {
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--teal-700);
-    }
-    .section-sub {
-      color: var(--muted);
-      margin-top: 8px;
-      max-width: 52ch;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .track-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .track-card {
-      background: var(--white);
-      border-radius: var(--radius-md);
-      padding: 26px 24px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      font-family: inherit;
-      width: 100%;
-    }
-    .track-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--teal-200);
-    }
-    .track-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--teal-100), var(--teal-200));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      margin-bottom: 16px;
-    }
-    .track-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--teal-700);
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-    .track-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-    .track-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--teal);
-      background: var(--teal-50);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    /* ---------- MANIFESTO ---------- */
-    .manifesto {
-      margin: 40px auto;
-      max-width: 1080px;
-      padding: 0 20px;
-    }
-    .manifesto-inner {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-600) 100%);
-      border-radius: var(--radius-xl);
-      padding: 60px 48px;
-      color: var(--white);
-      position: relative;
-      overflow: hidden;
-    }
-    .manifesto-inner::before {
-      content: '';
-      position: absolute;
-      width: 280px; height: 280px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 50%;
-      top: -100px; right: -60px;
-    }
-    .manifesto-inner::after {
-      content: '';
-      position: absolute;
-      width: 200px; height: 200px;
-      background: rgba(255,255,255,0.06);
-      border-radius: 50%;
-      bottom: -70px; left: 10%;
-    }
-    .manifesto h2 {
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.35;
-      max-width: 700px;
-      position: relative;
-      z-index: 2;
-    }
-    .manifesto h2 em {
-      font-style: normal;
-      background: rgba(255,255,255,0.18);
-      padding: 2px 10px;
-      border-radius: 10px;
-    }
-
-    /* ---------- QUIZ VIEW ---------- */
-    .quiz-hero {
-      background: linear-gradient(160deg, var(--teal-50) 0%, var(--bg) 70%);
-      padding: 56px 20px 40px;
-      position: relative;
-      overflow: hidden;
-    }
-    .qh-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .qh-badge {
-      display: inline-block;
-      background: var(--white);
-      color: var(--teal);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 8px 16px;
-      border-radius: 999px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
-    }
-    .qh-title {
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: var(--teal-700);
+    .sec-title {
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 900; text-transform: uppercase;
+      letter-spacing: -0.02em; line-height: 1.08;
       margin-bottom: 10px;
     }
-    .qh-sub {
-      color: var(--muted);
-      font-size: 1.02rem;
-      max-width: 56ch;
+    .sec-sub { color: var(--teal-d2); font-weight: 600; max-width: 56ch; margin-bottom: 34px; }
+
+    /* ---------- track cards ---------- */
+    .track-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .track-card {
+      position: relative;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: var(--r-lg);
+      padding: 26px 22px 22px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .track-card:hover { transform: translateY(-5px) rotate(-0.4deg); box-shadow: 0 18px 36px rgba(0, 51, 51, 0.18); }
+    .tc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .tc-icon {
+      width: 56px; height: 56px;
+      background: var(--teal-l4);
+      border: 2px solid var(--black);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+    }
+    .tc-num {
+      width: 34px; height: 34px;
+      background: var(--black); color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85rem;
+    }
+    .tc-title { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .tc-desc { font-size: 0.85rem; font-weight: 600; color: var(--teal-d2); margin-bottom: 16px; min-height: 42px; }
+    .tc-foot { display: flex; justify-content: space-between; align-items: center; }
+    .tc-pill {
+      background: var(--teal-l5); color: var(--teal-d1);
+      border: 1.5px dashed var(--teal);
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .tc-arrow { font-size: 1.3rem; font-weight: 900; color: var(--teal); transition: transform 0.18s ease; }
+    .track-card:hover .tc-arrow { transform: translateX(6px); }
+
+    /* ---------- carousel (FB-post style) ---------- */
+    .carousel-sec { background: var(--white); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
+    .carousel {
+      display: flex; gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 8px 4px 20px;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .slide {
+      flex: 0 0 250px;
+      scroll-snap-align: start;
+      border: 2px solid var(--black);
+      border-radius: var(--r-md);
+      padding: 22px 20px;
+      position: relative;
+      min-height: 210px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slide-teal { background: var(--teal); color: var(--white); }
+    .slide-black { background: var(--black); color: var(--white); }
+    .slide-white { background: var(--white); color: var(--black); }
+    .slide-ico { font-size: 2rem; margin-bottom: 12px; }
+    .slide h3 { font-size: 1.05rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .slide p { font-size: 0.82rem; font-weight: 600; opacity: 0.9; }
+    .slide-tag {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 0.66rem; font-weight: 900; letter-spacing: 0.1em;
+      border: 1.5px dashed currentColor; border-radius: 999px; padding: 3px 9px;
+    }
+    .car-dots { display: flex; gap: 8px; justify-content: center; padding-bottom: 26px; }
+    .car-dots button {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: none; cursor: pointer;
+      background: var(--teal-l3);
+      transition: transform .15s ease, background .15s ease;
+    }
+    .car-dots button.on { background: var(--teal); transform: scale(1.35); }
+
+    /* ---------- manifesto ---------- */
+    .manifesto { background: var(--black); color: var(--white); padding: 72px 20px; }
+    .manifesto-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 2; }
+    .manifesto .stamp { color: var(--teal-l2); margin-bottom: 22px; }
+    .manifesto h2 {
+      font-size: clamp(1.5rem, 4.4vw, 2.5rem);
+      font-weight: 800; line-height: 1.3;
+      text-transform: uppercase; letter-spacing: -0.01em;
+    }
+    .manifesto h2 em { font-style: normal; color: var(--teal-l2); }
+    .manifesto .ar-line {
+      margin-top: 20px;
+      font-size: 1.15rem; font-weight: 800; color: var(--teal-l3);
+      direction: rtl; text-align: left;
+    }
+
+    /* ---------- quiz view ---------- */
+    .quiz-hero { background: var(--teal); color: var(--white); padding: 52px 20px 46px; overflow: hidden; }
+    .qh-inner { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .qh-badge {
+      display: inline-block;
+      background: var(--white); color: var(--teal-d2);
+      border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 7px 15px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 16px;
+    }
+    .qh-title { font-size: clamp(2rem, 6.4vw, 3.4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.02; margin-bottom: 10px; }
+    .qh-sub { font-weight: 600; color: var(--teal-l5); max-width: 52ch; }
+    .qh-sticker {
+      flex-shrink: 0;
+      width: 86px; height: 86px;
+      background: var(--black);
+      border: 2px dashed var(--teal-l2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      transform: rotate(6deg);
     }
 
     .progress-wrap {
-      position: sticky;
-      top: 65px;
-      z-index: 40;
-      background: rgba(247, 250, 250, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 60px; z-index: 50;
+      background: var(--white);
+      border-bottom: 2px solid var(--black);
+      padding: 12px 18px;
     }
-    .progress-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .progress-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .progress-bar {
-      flex: 1;
-      height: 10px;
-      background: var(--teal-100);
-      border-radius: 999px;
-      overflow: hidden;
-    }
+    .progress-inner { max-width: 840px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+    .progress-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0; }
+    .progress-bar { flex: 1; height: 12px; background: var(--teal-l4); border: 1.5px solid var(--black); border-radius: 999px; overflow: hidden; }
     .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--teal-200), var(--teal));
+      height: 100%; width: 0%;
+      background: repeating-linear-gradient(45deg, var(--teal) 0 10px, var(--teal-d1) 10px 20px);
       border-radius: 999px;
       transition: width 0.4s ease;
     }
 
-    .quiz-body {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 32px 20px 80px;
-    }
+    .quiz-body { max-width: 840px; margin: 0 auto; padding: 34px 20px 70px; }
 
     .q-block {
+      position: relative;
       background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 28px 28px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      border: 2px solid var(--black);
+      border-radius: var(--r-lg);
+      padding: 26px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+      transition: outline-color .2s ease;
+      outline: 3px dashed transparent;
+      outline-offset: 5px;
     }
-    .q-block.unanswered-highlight {
-      border-color: #F6B5A6;
-      box-shadow: 0 0 0 4px rgba(246, 181, 166, 0.2);
-    }
-    .q-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .q-num {
+    .q-block.unanswered-highlight { outline-color: var(--teal); }
+    .q-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+    .q-chip {
       flex-shrink: 0;
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, var(--teal-100), var(--teal-200));
-      color: var(--teal-700);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
+      width: 42px; height: 42px;
+      background: var(--black); color: var(--white);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem;
     }
-    .q-text {
-      font-size: 1.1rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text);
-      padding-top: 8px;
-    }
+    .q-label { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 2px; padding-top: 4px; }
+    .q-text { font-size: 1.08rem; font-weight: 700; line-height: 1.45; }
 
     .opts { display: flex; flex-direction: column; gap: 10px; }
     .opt {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: var(--teal-50);
+      display: flex; align-items: center; gap: 13px;
+      padding: 13px 16px;
+      border: 2px solid var(--teal-l3);
+      border-radius: var(--r-md);
+      background: var(--white);
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-weight: 600; font-size: 0.94rem;
+      transition: all 0.16s ease;
       user-select: none;
     }
     .opt input { position: absolute; opacity: 0; pointer-events: none; }
     .opt-key {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      background: var(--white);
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-      border: 1.5px solid var(--teal-200);
-      flex-shrink: 0;
+      width: 32px; height: 32px; flex-shrink: 0;
+      border: 2px solid var(--black); border-radius: 50%;
+      background: var(--white); color: var(--black);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.85rem;
     }
-    .opt-text { font-weight: 500; font-size: 0.95rem; flex: 1; }
-    .opt:hover { border-color: var(--teal-200); background: var(--white); }
-    .opt.selected {
-      background: var(--white);
-      border-color: var(--teal);
-      box-shadow: 0 0 0 4px var(--teal-100);
-    }
-    .opt.selected .opt-key {
-      background: var(--teal);
-      color: var(--white);
-      border-color: var(--teal);
-    }
+    .opt:hover { background: var(--teal-l5); border-color: var(--teal); }
+    .opt.selected { background: var(--teal); border-color: var(--black); color: var(--white); box-shadow: 0 4px 0 var(--black); }
+    .opt.selected .opt-key { background: var(--black); color: var(--white); }
     .opt.disabled { pointer-events: none; }
-    .opt.disabled:hover { border-color: var(--border); background: var(--teal-50); }
-    .opt.is-correct {
-      background: #E4F5F0;
-      border-color: var(--teal);
-    }
-    .opt.is-correct .opt-key {
-      background: var(--teal);
-      color: var(--white);
-      border-color: var(--teal);
-    }
-    .opt.is-wrong {
-      background: #FDEEEE;
-      border-color: #E58A8A;
-    }
-    .opt.is-wrong .opt-key {
-      background: #E58A8A;
-      color: var(--white);
-      border-color: #E58A8A;
-    }
+    .opt.is-correct { background: var(--teal); border-color: var(--black); color: var(--white); }
+    .opt.is-correct .opt-key { background: var(--black); color: var(--white); }
+    .opt.is-correct::after { content: '✓'; margin-left: auto; font-weight: 900; font-size: 1.1rem; }
+    .opt.is-wrong { background: var(--black); border-color: var(--black); color: var(--white); }
+    .opt.is-wrong .opt-key { background: var(--white); color: var(--black); }
+    .opt.is-wrong::after { content: '✕'; margin-left: auto; font-weight: 900; font-size: 1.1rem; }
     .opt.dimmed { opacity: 0.45; }
 
     .why {
       display: none;
       margin-top: 14px;
-      background: var(--teal-50);
-      color: var(--teal-700);
-      padding: 14px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 500;
-      line-height: 1.6;
-      border-left: 4px solid var(--teal);
+      background: var(--teal-l5);
+      border: 2px dashed var(--teal);
+      border-radius: var(--r-sm);
+      padding: 13px 16px;
+      font-size: 0.88rem; font-weight: 600; color: var(--teal-d2);
     }
     .why.show { display: block; }
     .why-tag {
       display: inline-block;
-      background: var(--teal);
-      color: var(--white);
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-right: 10px;
-      vertical-align: 1px;
+      background: var(--black); color: var(--white);
+      font-size: 0.62rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      margin-right: 10px; vertical-align: 1px;
     }
 
     .alert {
       display: none;
-      background: #FFF4F2;
-      color: #B85555;
-      border: 1px solid #F6D5CF;
-      padding: 12px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin: 14px 0;
+      background: var(--black); color: var(--white);
+      border-left: 6px solid var(--teal);
+      border-radius: var(--r-sm);
+      padding: 13px 18px;
+      font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      margin: 16px 0;
     }
     .alert.show { display: block; }
 
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-      justify-content: center;
-    }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
 
-    /* ---------- RESULT ---------- */
-    .wave {
-      display: block;
-      width: 100%;
-      height: 60px;
-    }
-    .wave path { fill: var(--teal-100); }
-
-    .result {
-      display: none;
-      background: var(--teal-100);
-      padding: 0 20px 80px;
-    }
+    /* ---------- result ---------- */
+    .result { display: none; background: var(--black); color: var(--white); padding: 56px 20px 80px; }
     .result.show { display: block; }
     .result-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      background: var(--white);
-      border-radius: var(--radius-xl);
-      padding: 40px 36px;
-      box-shadow: var(--shadow-lg);
+      position: relative;
+      max-width: 780px; margin: 0 auto;
+      background: var(--white); color: var(--black);
+      border: 2px solid var(--black);
+      border-radius: var(--r-lg);
+      padding: 38px 32px;
+      box-shadow: 0 10px 0 var(--teal-d2);
+      z-index: 2;
     }
-    .result-badge {
-      display: inline-block;
-      background: var(--teal-50);
-      color: var(--teal);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 14px;
+    .result-stamp {
+      position: absolute; top: -18px; right: 26px;
+      background: var(--teal); color: var(--white);
+      border: 2px dashed var(--white);
+      outline: 2px solid var(--black);
       border-radius: 999px;
-      margin-bottom: 18px;
+      font-size: 0.68rem; font-weight: 900; letter-spacing: 0.14em;
+      padding: 8px 16px;
+      transform: rotate(4deg);
     }
-    .score-line {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .score-circle {
-      width: 90px;
-      height: 90px;
+    .score-row { display: flex; align-items: center; gap: 18px; margin: 14px 0 6px; }
+    .score-sticker {
+      width: 96px; height: 96px; flex-shrink: 0;
+      background: var(--black); color: var(--white);
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--teal-100), var(--teal-200));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-right: 16px;
-      flex-shrink: 0;
+      border: 3px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      transform: rotate(-4deg);
     }
-    .score-num {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: var(--teal-700);
-      line-height: 1;
-    }
-    .score-total {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .result-title {
-      margin-top: 16px;
-      font-size: 1.7rem;
-      font-weight: 800;
-      color: var(--teal-700);
-      letter-spacing: -0.02em;
-    }
+    .score-sticker b { font-size: 2.4rem; font-weight: 900; line-height: 1; }
+    .score-of { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-d2); }
+    .result-title { font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin-top: 8px; }
 
     .arabic-card {
       margin-top: 22px;
-      background: var(--teal-50);
-      color: var(--teal-700);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
-      font-family: 'Cairo', 'Montserrat', sans-serif;
-      direction: rtl;
-      text-align: right;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.85;
-      border: 1px solid var(--teal-100);
+      background: var(--teal-l5);
+      border: 2px dashed var(--teal);
+      border-radius: var(--r-md);
+      padding: 20px 22px;
+      direction: rtl; text-align: right;
+      font-size: 1rem; font-weight: 700; line-height: 1.9;
+      color: var(--teal-d2);
     }
     .arabic-card p { margin-bottom: 10px; }
     .arabic-card p:last-child { margin-bottom: 0; }
 
-    .result-cta {
+    .ticket {
+      position: relative;
+      display: flex; align-items: center; gap: 18px;
       margin-top: 26px;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      background: var(--teal); color: var(--white);
+      border: 2px solid var(--black);
+      border-radius: var(--r-md);
+      padding: 18px 22px;
+      text-decoration: none;
+      box-shadow: 0 6px 0 var(--black);
+      transition: transform .14s ease, box-shadow .14s ease;
+      overflow: hidden;
     }
-
-    /* ---------- FOOTER ---------- */
-    .footer {
-      background: var(--teal-50);
-      padding: 40px 20px 28px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    .footer-brand {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--teal-700);
-      margin-bottom: 6px;
-    }
-    .footer-caption {
-      color: var(--muted);
-      font-size: 0.85rem;
-      max-width: 48ch;
-      margin: 0 auto 14px;
-    }
-    .footer-tag {
-      display: inline-block;
+    .ticket:hover { transform: translate(-1px,-2px); box-shadow: 0 8px 0 var(--black); }
+    .ticket::before, .ticket::after {
+      content: '';
+      position: absolute;
+      width: 22px; height: 22px;
       background: var(--white);
-      color: var(--teal);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 6px 12px;
-      border-radius: 999px;
+      border: 2px solid var(--black);
+      border-radius: 50%;
+      left: 68%;
     }
+    .ticket::before { top: -13px; }
+    .ticket::after { bottom: -13px; }
+    .ticket-main { flex: 1; }
+    .ticket-kicker { font-size: 0.62rem; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-l4); }
+    .ticket-title { font-size: 1.1rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+    .ticket-cta { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; background: var(--black); padding: 8px 14px; border-radius: 999px; }
+    .barcode {
+      width: 46px; height: 44px; flex-shrink: 0; margin-left: 26px;
+      background: repeating-linear-gradient(90deg, var(--white) 0 2px, transparent 2px 5px, var(--white) 5px 7px, transparent 7px 11px);
+    }
+    .result-cta { margin-top: 18px; }
 
-    @media (max-width: 760px) {
+    /* ---------- footer ---------- */
+    .footer { background: var(--teal-d3); color: var(--white); padding: 44px 20px 30px; text-align: center; }
+    .footer-wave { color: var(--teal-l2); margin-bottom: 14px; }
+    .footer-brand { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+    .footer-cap { color: var(--teal-l3); font-size: 0.85rem; font-weight: 600; max-width: 52ch; margin: 8px auto 16px; }
+    .footer .stamp { color: var(--teal-l2); }
+
+    @media (max-width: 820px) {
       .hero-inner { grid-template-columns: 1fr; }
-      .hero-card { order: -1; }
-      .manifesto-inner { padding: 40px 24px; }
-      .result-inner { padding: 30px 22px; }
-      .q-block { padding: 22px 18px; }
+      .polaroids { height: 280px; max-width: 340px; margin: 0 auto; }
+      .doodle-arrow { display: none; }
+      .qh-inner { flex-direction: column; align-items: flex-start; }
+      .qh-sticker { order: -1; }
+      .stats-inner { grid-template-columns: 1fr; gap: 14px; }
+      .stat + .stat { border-left: none; border-top: 2px dashed var(--teal-l3); padding-top: 16px; }
+      .ticket { flex-wrap: wrap; }
+      .barcode { display: none; }
+      .ticket::before, .ticket::after { left: auto; right: -13px; }
+      .ticket::before { top: 30%; }
+      .ticket::after { top: 60%; bottom: auto; }
     }
   </style>
 </head>
@@ -760,13 +637,15 @@
   <script>
     const REGISTER_URL = "https://forms.gle/rUKEGt4WeviLL2xV6";
 
+    const LOGO_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 17h5v-5h5V7h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
     const QUIZ_DATA = {
       clinical_pharmacy: {
         title: "Clinical Pharmacy",
         icon: "⚕️",
         badge: "Patients · Care · Precision",
         subtitle: "Five case-based calls. Think like the pharmacist at the bedside.",
-        desc: "Test how you'd handle real ward decisions — dosing, interactions, and patient safety.",
+        desc: "Ward decisions, dosing and patient safety.",
         questions: [
           { question: "Which parameter is most critical to monitor when adjusting vancomycin dosing in a hospitalized patient?", options: ["Serum sodium and potassium", "Area under the curve to MIC ratio (AUC/MIC) and renal function", "International Normalized Ratio (INR)", "Fasting blood glucose"], correctIndex: 1, explanation: "Vancomycin efficacy and nephrotoxicity risk are best guided by AUC/MIC monitoring alongside serum creatinine and kidney function." },
           { question: "A patient on warfarin starts trimethoprim-sulfamethoxazole. What is the primary clinical concern?", options: ["Reduced warfarin absorption in the GI tract", "Increased INR and bleeding risk due to CYP2C9 inhibition and gut flora changes", "Acute hypertensive crisis", "Decreased platelet production only"], correctIndex: 1, explanation: "Trimethoprim-sulfamethoxazole can potentiate warfarin's anticoagulant effect, elevating INR and bleeding risk; closer INR monitoring is required." },
@@ -775,9 +654,9 @@
           { question: "Which component is essential during a patient medication reconciliation at hospital discharge?", options: ["Listing only newly prescribed inpatient medications", "Comparing pre-admission, inpatient, and discharge regimens to resolve discrepancies and counsel the patient", "Discontinuing all chronic therapies automatically", "Relying solely on unverified verbal recall without pharmacy records"], correctIndex: 1, explanation: "Effective reconciliation prevents omissions, duplications, and dosing errors during transitions of care." }
         ],
         feedback: {
-          high: { title: "Bedside ready 🌿", html: "<p>ما شاء الله! واضح إن عندك خلفية كويسة عن الـ Clinical Pharmacy 👏💚</p><p>في SOTW 19، مش بس هتتعرف على المجال، لكن هتعيش تجربة أقرب للواقع من خلال جزء عملي زي الـ Workshop، ويومين Online هيساعدوك تفهم الـ Clinical Pharmacy بشكل أوسع.</p><p>مستعدين نخليك تشوف الصورة كاملة؟ 👀</p>" },
-          mid: { title: "On the ward 💚", html: "<p>شاطر جدًا! 👏 عندك بداية كويسة، ولسه فيه حاجات كتير تستحق تكتشفها.</p><p>من خلال SOTW 19 هتقدر تطور فهمك للـ Clinical Pharmacy، وتتعرف على جوانب عملية من المجال وكمان تستكشف فرصه وتطبيقاته خارج مصر.</p>" },
-          low: { title: "First rounds ✨", html: "<p>ولا يهمك خالص 💚 كلنا بنبدأ من نقطة معينة.</p><p>جهزنالك في الـ LMS محتوى يعرّفك بالـ Clinical Pharmacy من البداية، ويساعدك تفهم المجال ودور الـ Clinical Pharmacist قبل ما تبدأ تجربة المؤتمر.</p><p>المهم إنك عندك فضول تكتشف!</p>" }
+          high: { title: "Bedside ready", html: "<p>ما شاء الله! واضح إن عندك خلفية كويسة عن الـ Clinical Pharmacy 👏💚</p><p>في SOTW 19 مش بس هتتعرف على المجال، لكن هتعيش تجربة أقرب للواقع من خلال Workshop عملي ويومين Online هيساعدوك تفهم المجال بشكل أوسع وفرصه خارج مصر.</p><p>مستعدين نخليك تشوف الصورة كاملة؟ 👀</p>" },
+          mid: { title: "On the ward", html: "<p>شاطر جدًا! 👏 عندك بداية كويسة، ولسه فيه حاجات كتير تستحق تكتشفها.</p><p>من خلال SOTW 19 هتقدر تطور فهمك للـ Clinical Pharmacy وتتعرف على جوانب عملية من المجال وفرصه وتطبيقاته خارج مصر.</p>" },
+          low: { title: "First rounds", html: "<p>ولا يهمك خالص 💚 كلنا بنبدأ من نقطة معينة.</p><p>جهزنالك في الـ LMS محتوى يعرّفك بالـ Clinical Pharmacy من البداية، ويساعدك تفهم دور الـ Clinical Pharmacist قبل ما تبدأ تجربة المؤتمر.</p><p>المهم إنك عندك فضول تكتشف!</p>" }
         }
       },
       industrial_pharmacy: {
@@ -785,7 +664,7 @@
         icon: "🏭",
         badge: "Quality · Safety · Production",
         subtitle: "From raw material to finished batch — know your way around the factory.",
-        desc: "QA, QC, R&D, and the production line. See if you fit the factory floor.",
+        desc: "QA, QC, R&D and the production line.",
         questions: [
           { question: "Which department checks that every medicine meets quality standards before it is sold?", options: ["Marketing", "Quality Assurance (QA)", "Sales"], correctIndex: 1, explanation: "QA ensures every batch follows Good Manufacturing Practice (GMP) and is safe." },
           { question: "What does GMP stand for in a pharmaceutical factory?", options: ["General Medical Plan", "Good Manufacturing Practice", "Global Market Price"], correctIndex: 1, explanation: "GMP is the international standard for making medicines safely and consistently." },
@@ -794,17 +673,17 @@
           { question: "What is usually the first step in making tablets?", options: ["Packaging", "Weighing and mixing raw materials", "Printing the box"], correctIndex: 1, explanation: "Accurate weighing and mixing ensure every tablet has the exact right dose." }
         ],
         feedback: {
-          high: { title: "Line leader 🔥", html: `<p>ممتاز جدًا! واضح إن عندك معرفة قوية بالـ Pharmaceutical Industry.</p><p>مع SOTW هتستمتع بـ Hands-on Workshops، وتشارك في Industry Challenges وCompetitions، بالإضافة إلى Prizes مميزة.</p><p>وكمان هيكون عندك فرصة تستكشف المجال خارج مصر من خلال يومين Online.</p>` },
-          mid: { title: "Batch builder 💪", html: `<p>شاطر جدًا! عندك أساس كويس في الـ Industry، لكن لسه فيه كتير تقدر تتعلمه.</p><p>من خلال SOTW هتقدر تطور فهمك للمجال عن طريق الـ LMS، وتشارك في Practical Workshops وتتعامل مع Real Industry Challenges.</p>` },
-          low: { title: "Gate pass 🚀", html: `<p>لسه رحلتك في عالم الـ Pharmaceutical Industry في بدايتها!</p><p>من خلال الـ SOTW LMS هتقدر تتعرف على المجال من البداية، وتفهم طبيعة شغل الأقسام المختلفة زي Production وQC وQA وR&amp;D.</p>` }
+          high: { title: "Line leader", html: `<p>ممتاز جدًا! 🔥 واضح إن عندك معرفة قوية بالـ Pharmaceutical Industry.</p><p>مع SOTW هتستمتع بـ Hands-on Workshops وتشارك في Industry Challenges وCompetitions بالإضافة إلى Prizes مميزة، وهتستكشف المجال خارج مصر من خلال يومين Online.</p><p>ومتنساش الـ Job Fair اللي هيساعدك تتعرف على فرص الـ Internships والـ Training.</p>` },
+          mid: { title: "Batch builder", html: `<p>شاطر جدًا! 👏 عندك أساس كويس في الـ Industry لكن لسه فيه كتير تقدر تتعلمه.</p><p>من خلال SOTW هتطور فهمك للمجال عن طريق الـ LMS وتشارك في Practical Workshops وتتعامل مع Real Industry Challenges في أقسام زي Production وQC وQA وR&amp;D.</p>` },
+          low: { title: "Gate pass", html: `<p>لسه رحلتك في عالم الـ Pharmaceutical Industry في بدايتها 🚀</p><p>من خلال الـ SOTW LMS هتتعرف على المجال من البداية وتفهم طبيعة شغل الأقسام المختلفة زي Production وQC وQA وR&amp;D، وخلال الـ Offline Event هتكتشف المجال بشكل عملي.</p>` }
         }
       },
       cosmetics: {
         title: "Cosmetics Science",
         icon: "💧",
         badge: "Science · Formulation · Beauty",
-        subtitle: "Emulsions, SPF, and stability — the chemistry behind the shelf.",
-        desc: "Explore formulation science and the daily decisions behind skincare products.",
+        subtitle: "Emulsions, SPF and stability — the chemistry behind the shelf.",
+        desc: "Formulation science behind skincare products.",
         questions: [
           { question: "Which ingredient helps mix oil and water together in a cream?", options: ["Preservative", "Emulsifier", "Perfume"], correctIndex: 1, explanation: "Emulsifiers reduce surface tension, allowing oil and water to mix and form a stable emulsion." },
           { question: "What does SPF mainly measure in sunscreen?", options: ["Protection from UVB rays", "Protection from dust", "How long it smells good"], correctIndex: 0, explanation: "SPF (Sun Protection Factor) specifically measures protection against UVB rays, which cause sunburn." },
@@ -813,17 +692,17 @@
           { question: "Which test checks if a cosmetic product stays safe and unchanged over time?", options: ["Price Test", "Stability Test", "Ad Test"], correctIndex: 1, explanation: "Stability testing ensures the product maintains its physical, chemical, and microbiological integrity over time." }
         ],
         feedback: {
-          high: { title: "Formulator ✨", html: `<p>ممتاز! واضح إن عندك فهم قوي لعلم التركيبات التجميلية.</p><p>انضم لـ SOTW LMS دلوقتي وتواصل مع Chatbot Mentor والمحاضرين علشان تطور معرفتك أكتر.</p>` },
-          mid: { title: "Mixing bench 🌿", html: `<p>عندك بداية كويسة، ولسه فيه حاجات كتير تستحق تكتشفها!</p><p>من خلال SOTW 19 هتقدر تطور فهمك لـ Cosmetics Formulation، وتتعرف على جوانب عملية من المجال.</p>` },
-          low: { title: "First swatch 💧", html: `<p>عالم الكوزمتكس أكبر مما تتخيل! ابدأ من الصفر مع SOTW LMS واكتشف أساسيات التركيبات التجميلية.</p>` }
+          high: { title: "Formulator", html: `<p>ممتاز! واضح إن عندك فهم قوي لعلم التركيبات التجميلية.</p><p>انضم لـ SOTW LMS دلوقتي وتواصل مع Chatbot Mentor والمحاضرين علشان تطور معرفتك أكتر.</p>` },
+          mid: { title: "Mixing bench", html: `<p>عندك بداية كويسة ولسه فيه حاجات كتير تستحق تكتشفها!</p><p>من خلال SOTW 19 هتقدر تطور فهمك لـ Cosmetics Formulation وتتعرف على جوانب عملية من المجال وتطبيقاته.</p>` },
+          low: { title: "First swatch", html: `<p>عالم الكوزمتكس أكبر مما تتخيل! ابدأ من الصفر مع SOTW LMS واكتشف أساسيات التركيبات التجميلية.</p>` }
         }
       },
       marketing: {
         title: "Marketing & Sales",
         icon: "📈",
         badge: "Strategy · Growth · Impact",
-        subtitle: "Positioning, detailing, and the numbers behind the call.",
-        desc: "SWOT, detailing, and the metrics that move markets.",
+        subtitle: "Positioning, detailing and the numbers behind the call.",
+        desc: "SWOT, detailing and the metrics that move markets.",
         questions: [
           { question: "What is the primary goal of pharmaceutical marketing?", options: ["To manufacture drugs", "To communicate product value to healthcare professionals and patients", "To conduct clinical trials"], correctIndex: 1, explanation: "Marketing focuses on communicating the value, efficacy, and safety of products to the target audience." },
           { question: "Who is typically the primary target audience for prescription drug marketing?", options: ["Patients directly", "Healthcare Professionals (HCPs)", "Insurance companies only"], correctIndex: 1, explanation: "While DTC (Direct-to-Consumer) exists, HCPs are the primary target for prescription medications." },
@@ -832,9 +711,9 @@
           { question: "What is 'Detailing' in pharma sales?", options: ["Designing drug packaging", "Providing detailed product information to HCPs", "Cleaning the pharmacy shelves"], correctIndex: 1, explanation: "Detailing is the process of educating HCPs about a drug's benefits, risks, and usage." }
         ],
         feedback: {
-          high: { title: "Market mover 📈", html: `<p>ممتاز! عندك فهم قوي للـ Pharma Marketing. SOTW هيساعدك تنقل معرفتك لمستوى تاني.</p>` },
-          mid: { title: "In the field 💼", html: `<p>بداية ممتازة! SOTW هيساعدك تفهم استراتيجيات الـ Marketing بشكل عملي وتطبيقاتها في السوق المصري.</p>` },
-          low: { title: "First call 🌱", html: `<p>عالم الـ Pharma Marketing واسع ومثير! ابدأ معانا في SOTW واعرف كل حاجة عن الـ Sales والـ Marketing.</p>` }
+          high: { title: "Market mover", html: `<p>ممتاز! عندك فهم قوي للـ Pharma Marketing وSOTW هيساعدك تنقل معرفتك لمستوى تاني.</p>` },
+          mid: { title: "In the field", html: `<p>بداية ممتازة! SOTW هيساعدك تفهم استراتيجيات الـ Marketing بشكل عملي وتطبيقاتها في السوق المصري.</p>` },
+          low: { title: "First call", html: `<p>عالم الـ Pharma Marketing واسع ومثير! ابدأ معانا في SOTW واعرف كل حاجة عن الـ Sales والـ Marketing.</p>` }
         }
       }
     };
@@ -858,10 +737,11 @@
         <nav class="nav">
           <div class="nav-inner">
             <div class="nav-left">
-              ${showBack ? '<button class="backlink" id="backBtn">← All tracks</button>' : ''}
-              <span class="brand">EPSF Alex · SOTW 19</span>
+              ${showBack ? '<button class="backlink" id="backBtn">← TRACKS</button>' : ''}
+              <span class="logo-mark">${LOGO_SVG}</span>
+              <span class="brand-name">EPSF ALEXANDRIA<small>STEP ON THE WAY</small></span>
             </div>
-            <span class="nav-tag">Step On The Way</span>
+            <span class="nav-tag">SOTW 19</span>
           </div>
         </nav>`;
     }
@@ -869,62 +749,99 @@
     function footerHTML() {
       return `
         <footer class="footer">
+          <div class="footer-wave wavy-light" style="display:inline-block; padding: 0 60px 12px;"></div>
           <div class="footer-brand">Step On The Way · 19th Edition</div>
-          <p class="footer-caption">A pre-conference challenge by EPSF Alexandria — designed to help you discover which pharmacy track feels like home before the event begins.</p>
-          <span class="footer-tag">EPSF Alex</span>
+          <p class="footer-cap">A pre-conference challenge by EPSF Alexandria — find the track that feels like home, then walk it with us.</p>
+          <span class="stamp ar" style="text-transform:none; letter-spacing:0;">يلا بينا 💚</span>
         </footer>`;
     }
 
     function renderHome() {
-      document.title = "SOTW 19 | Step On The Way";
+      document.title = "SOTW 19 | Step On The Way — EPSF Alexandria";
       const app = document.getElementById('app');
       app.innerHTML = `
         ${navHTML(false)}
-        <header class="hero">
-          <div class="blob blob-1"></div>
-          <div class="blob blob-2"></div>
+
+        <header class="hero halftone">
           <div class="hero-inner">
             <div>
-              <span class="eyebrow">EPSF Alexandria presents</span>
-              <h1>Take your next step with <span class="accent">SOTW 19</span>.</h1>
-              <p class="hero-sub">Four tracks. Five questions each. A short, gentle quiz that helps you figure out which corner of pharmacy fits you best — clinical, industrial, cosmetics, or marketing.</p>
+              <span class="stamp">EPSF Alex · 19th Edition</span>
+              <h1>Step on<br /><span class="wavy-light">the way</span> <span class="num">19</span></h1>
+              <p class="hero-sub">Four tracks. Five questions each. One honest little quiz that shows you which corner of pharmacy feels like yours — before the conference even starts.</p>
+              <span class="hero-ar ar">خطوتك الأولى تبدأ هنا ✨</span>
               <div class="hero-cta">
-                <a class="btn btn-primary" href="#tracks">Start your quiz →</a>
-                <a class="btn btn-ghost" href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer">Register for SOTW</a>
+                <a class="btn btn-white" href="#tracks">Pick your track ↓</a>
+                <a class="btn btn-outline-w" href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer">Register</a>
+                <svg class="doodle-arrow" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+                  <path d="M10 14 C 58 18, 90 34, 95 64" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M81 56 L 96 69 L 100 48" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
               </div>
             </div>
-            <div class="hero-card">
-              <div class="hero-card-label">What's ahead</div>
-              <div class="hero-card-title">One quiz. A whole conference.</div>
-              <div class="mini-steps"><i></i><i></i><i></i><i></i></div>
-              <p class="hero-card-caption">Your answers unlock recommendations for workshops, online days, and the job fair that make up SOTW 19.</p>
+            <div class="polaroids" aria-hidden="true">
+              <figure class="polaroid pol-1"><span class="tape"></span><div class="ph ph-a">🧪</div><figcaption>Hands-on Workshops</figcaption></figure>
+              <figure class="polaroid pol-2"><span class="tape" style="left:auto; right:22px; transform:rotate(6deg);"></span><div class="ph ph-b">🌍</div><figcaption>Two Online Days</figcaption></figure>
+              <figure class="polaroid pol-3"><span class="tape"></span><div class="ph ph-c">💼</div><figcaption>Job Fair</figcaption></figure>
             </div>
           </div>
         </header>
 
-        <section class="section" id="tracks">
-          <div class="section-head">
-            <span class="section-eyebrow">The Lineup</span>
-            <h2 class="section-title">Pick the track that speaks to you</h2>
-            <p class="section-sub">No pressure, no wrong track. Just tap one and see where your five questions take you.</p>
+        <div class="zigzag" aria-hidden="true"></div>
+        <section class="stats">
+          <div class="stats-inner">
+            <div class="stat"><b>4</b><span>Tracks to explore</span></div>
+            <div class="stat"><b>5</b><span>Questions per track</span></div>
+            <div class="stat"><b>19</b><span>Edition of SOTW</span></div>
           </div>
+        </section>
+
+        <section class="section halftone halftone-dark" id="tracks">
+          <span class="sec-kicker">The lineup</span>
+          <h2 class="sec-title">Choose <span class="wavy-dark">your track</span></h2>
+          <p class="sec-sub">No wrong answers here — tap a card and let the five questions tell you where you stand.</p>
           <div class="track-grid">
-            ${TRACK_KEYS.map((key) => {
+            ${TRACK_KEYS.map((key, i) => {
               const d = QUIZ_DATA[key];
               return `
                 <button class="track-card" data-track="${key}">
-                  <div class="track-icon">${d.icon}</div>
-                  <div class="track-title">${d.title}</div>
-                  <div class="track-desc">${d.desc}</div>
-                  <span class="track-pill">${d.badge}</span>
+                  <span class="tape"></span>
+                  <div class="tc-top">
+                    <span class="tc-icon">${d.icon}</span>
+                    <span class="tc-num">${String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div class="tc-title">${d.title}</div>
+                  <div class="tc-desc">${d.desc}</div>
+                  <div class="tc-foot">
+                    <span class="tc-pill">${d.badge}</span>
+                    <span class="tc-arrow">→</span>
+                  </div>
                 </button>`;
             }).join('')}
           </div>
         </section>
 
-        <section class="manifesto">
+        <section class="carousel-sec">
+          <div class="section" style="padding-bottom: 26px;">
+            <span class="sec-kicker">Swipe like a post</span>
+            <h2 class="sec-title">What's waiting for you</h2>
+            <p class="sec-sub" style="margin-bottom: 22px;">Everything SOTW 19 packs into the experience — slide through.</p>
+            <div class="carousel" id="carousel">
+              <div class="slide slide-teal"><span class="slide-tag">01</span><div><div class="slide-ico">🧪</div><h3>Practical Workshops</h3><p>Hands-on sessions that turn lecture theory into real workflow muscle.</p></div></div>
+              <div class="slide slide-black"><span class="slide-tag">02</span><div><div class="slide-ico">🌍</div><h3>Two Online Days</h3><p>Meet the industry beyond Egypt — global speakers and opportunities.</p></div></div>
+              <div class="slide slide-white"><span class="slide-tag">03</span><div><div class="slide-ico">🎯</div><h3>Track Challenges</h3><p>Team competitions with real-world pharmaceutical cases.</p></div></div>
+              <div class="slide slide-teal"><span class="slide-tag">04</span><div><div class="slide-ico">💼</div><h3>Job Fair</h3><p>Internships and training leads, face to face with companies.</p></div></div>
+              <div class="slide slide-black"><span class="slide-tag">05</span><div><div class="slide-ico">🏆</div><h3>Prizes</h3><p>Stand out in the competitions and take home real recognition.</p></div></div>
+              <div class="slide slide-white"><span class="slide-tag">06</span><div><div class="slide-ico">💻</div><h3>LMS + Mentor</h3><p>Learn the basics before the event, with a chatbot mentor by your side.</p></div></div>
+            </div>
+            <div class="car-dots" id="carDots"></div>
+          </div>
+        </section>
+
+        <section class="manifesto halftone">
           <div class="manifesto-inner">
-            <h2>This is more than a quiz. It's a <em>first step</em> into a conference full of workshops, industry days, a job fair, and a community that walks it with you.</h2>
+            <span class="stamp">Not just a conference</span>
+            <h2>This quiz is not the event. It's the <em>first step</em> of it — the same one thousands of pharmacy students took before you.</h2>
+            <p class="ar-line ar">مش بس مؤتمر… دي خطوة في طريقك 🌿</p>
           </div>
         </section>
 
@@ -933,6 +850,31 @@
 
       document.querySelectorAll('.track-card').forEach(card => {
         card.addEventListener('click', () => navigateTo(card.getAttribute('data-track')));
+      });
+
+      setupCarousel();
+    }
+
+    function setupCarousel() {
+      const car = document.getElementById('carousel');
+      const dotsWrap = document.getElementById('carDots');
+      if (!car || !dotsWrap) return;
+      const slides = car.querySelectorAll('.slide');
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', 'Slide ' + (i + 1));
+        if (i === 0) b.classList.add('on');
+        b.addEventListener('click', () => {
+          const step = slides[1].offsetLeft - slides[0].offsetLeft;
+          car.scrollTo({ left: step * i, behavior: 'smooth' });
+        });
+        dotsWrap.appendChild(b);
+      });
+      const dots = dotsWrap.querySelectorAll('button');
+      car.addEventListener('scroll', () => {
+        const step = slides[1].offsetLeft - slides[0].offsetLeft;
+        const idx = Math.min(slides.length - 1, Math.max(0, Math.round(car.scrollLeft / step)));
+        dots.forEach((d, i) => d.classList.toggle('on', i === idx));
       });
     }
 
@@ -963,52 +905,59 @@
 
       app.innerHTML = `
         ${navHTML(true)}
-        <header class="quiz-hero">
+
+        <header class="quiz-hero halftone">
           <div class="qh-inner">
-            <span class="qh-badge">${data.badge}</span>
-            <h1 class="qh-title">${data.title}</h1>
-            <p class="qh-sub">${data.subtitle}</p>
+            <div>
+              <span class="qh-badge">${data.badge}</span>
+              <h1 class="qh-title"><span class="wavy-light">${data.title}</span></h1>
+              <p class="qh-sub">${data.subtitle}</p>
+            </div>
+            <div class="qh-sticker" aria-hidden="true">${data.icon}</div>
           </div>
         </header>
 
         <div class="progress-wrap">
           <div class="progress-inner">
-            <span class="progress-label" id="progressText">0 / ${total}</span>
-            <div class="progress-bar">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
+            <span class="progress-label" id="progressText">0 / ${total} answered</span>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
           </div>
         </div>
 
         <main class="quiz-body">
           <form id="quizForm" novalidate>
             <div id="questionsContainer"></div>
-            <div class="alert" id="validationMsg">Please answer every question before you submit — we'll wait right here.</div>
+            <div class="alert" id="validationMsg">Answer every question first — we'll wait right here.</div>
             <div class="actions">
-              <button type="submit" class="btn btn-primary" id="submitBtn">Submit quiz →</button>
-              <button type="button" class="btn btn-ghost" id="tryAgainBtn" style="display:none;">↻ Try again</button>
+              <button type="submit" class="btn btn-teal" id="submitBtn">Submit quiz →</button>
+              <button type="button" class="btn btn-white" id="tryAgainBtn" style="display:none;">↻ Try again</button>
             </div>
           </form>
         </main>
 
-        <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,40 C360,10 720,60 1080,30 C1260,15 1380,35 1440,40 L1440,60 L0,60 Z" />
-        </svg>
-
-        <section class="result" id="resultSection" aria-live="polite">
+        <div class="zigzag zigzag-flip" aria-hidden="true"></div>
+        <section class="result halftone" id="resultSection" aria-live="polite">
           <div class="result-inner">
-            <span class="result-badge">Your result</span>
-            <div class="score-line">
-              <div class="score-circle">
-                <div class="score-num" id="scoreNum">0</div>
-              </div>
-              <div class="score-total">out of ${total}</div>
+            <span class="result-stamp">SOTW 19</span>
+            <span class="sec-kicker">Your result</span>
+            <div class="score-row">
+              <div class="score-sticker"><b id="scoreNum">0</b></div>
+              <span class="score-of">out of ${total} correct</span>
             </div>
             <h2 class="result-title" id="resultTitle"></h2>
-            <div class="arabic-card" id="arabicMessage" lang="ar" dir="rtl"></div>
+            <div class="arabic-card ar" id="arabicMessage" lang="ar" dir="rtl"></div>
+
+            <a class="ticket" href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer">
+              <div class="ticket-main">
+                <div class="ticket-kicker">Admit one · EPSF Alexandria</div>
+                <div class="ticket-title">Register now — join SOTW 19</div>
+              </div>
+              <span class="ticket-cta">Go →</span>
+              <span class="barcode" aria-hidden="true"></span>
+            </a>
+
             <div class="result-cta">
-              <a class="btn btn-primary" href="${REGISTER_URL}" target="_blank" rel="noopener noreferrer">Register for SOTW 19 →</a>
-              <button type="button" class="btn btn-ghost" id="retakeBtn">Retake quiz</button>
+              <button type="button" class="btn btn-white" id="retakeBtn">↻ Retake this track</button>
             </div>
           </div>
         </section>
@@ -1033,9 +982,13 @@
         `).join('');
 
         block.innerHTML = `
+          <span class="tape"></span>
           <div class="q-head">
-            <span class="q-num">${String(index + 1).padStart(2, '0')}</span>
-            <p class="q-text">${item.question}</p>
+            <span class="q-chip">${String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <span class="q-label">Question ${index + 1} of ${data.questions.length}</span>
+              <p class="q-text">${item.question}</p>
+            </div>
           </div>
           <div class="opts">${optsHtml}</div>
           <div class="why" id="exp-${index}"></div>
@@ -1081,9 +1034,8 @@
         data.questions.forEach((_, idx) => {
           if (document.querySelector(`input[name="q${idx}"]:checked`)) answered++;
         });
-        const pct = (answered / data.questions.length) * 100;
-        progressText.textContent = `${answered} / ${data.questions.length}`;
-        progressFill.style.width = `${pct}%`;
+        progressText.textContent = `${answered} / ${data.questions.length} answered`;
+        progressFill.style.width = `${(answered / data.questions.length) * 100}%`;
       }
 
       function resetQuiz() {
@@ -1130,13 +1082,9 @@
             const opt = parseInt(label.getAttribute("data-opt"), 10);
             label.classList.remove("selected");
             label.classList.add("disabled");
-            if (opt === item.correctIndex) {
-              label.classList.add("is-correct");
-            } else if (opt === selected) {
-              label.classList.add("is-wrong");
-            } else {
-              label.classList.add("dimmed");
-            }
+            if (opt === item.correctIndex) label.classList.add("is-correct");
+            else if (opt === selected) label.classList.add("is-wrong");
+            else label.classList.add("dimmed");
           });
 
           if (selected === item.correctIndex) {
