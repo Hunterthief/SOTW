@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOTW 19 | Step On The Way — EPSF Alexandria</title>
+  <title>SOTW 19 | Step On The Way — EPSF-Alex</title>
 
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="shortcut icon" href="./favicon.svg" />
@@ -61,7 +61,7 @@
     ::selection { background: var(--teal); color: var(--white); }
     .ar { font-family: 'Cairo', 'Montserrat', sans-serif; }
 
-    /* ---------- logo slots (favicon.svg inlined at runtime) ---------- */
+    /* ---------- logo slots ---------- */
     .logo-slot { display: inline-block; line-height: 0; flex-shrink: 0; }
     .logo-slot svg { width: 100%; height: 100%; display: block; }
     .logo-sm { width: 28px; height: 28px; }
@@ -77,11 +77,10 @@
       mask: url('./favicon.svg') center / contain no-repeat;
     }
 
-    /* ---------- stroke icon wrappers ---------- */
     .ico { display: inline-flex; line-height: 0; }
     .ico svg { width: 100%; height: 100%; display: block; }
 
-    /* ---------- shared campaign bits ---------- */
+    /* ---------- shared bits ---------- */
     .halftone { position: relative; }
     .halftone::after {
       content: '';
@@ -279,7 +278,6 @@
     .pol-2 { top: 66px; right: 2%; transform: rotate(5deg); z-index: 3; }
     .pol-3 { top: 158px; left: 16%; transform: rotate(-2deg); z-index: 4; }
 
-    /* ---------- stats band ---------- */
     .stats { background: var(--white); border-bottom: 2px solid var(--black); }
     .stats-inner {
       max-width: 1060px; margin: 0 auto;
@@ -297,7 +295,6 @@
     }
     .stat span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-d2); }
 
-    /* ---------- sections ---------- */
     .section { max-width: 1060px; margin: 0 auto; padding: 64px 20px; }
     .sec-kicker {
       display: inline-block;
@@ -314,7 +311,6 @@
     }
     .sec-sub { color: var(--teal-d2); font-weight: 600; max-width: 56ch; margin-bottom: 34px; }
 
-    /* ---------- track cards ---------- */
     .track-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
     .track-card {
       position: relative;
@@ -358,7 +354,6 @@
     .tc-arrow { font-size: 1.3rem; font-weight: 900; color: var(--teal); transition: transform 0.18s ease; }
     .track-card:hover .tc-arrow { transform: translateX(6px); }
 
-    /* ---------- carousel ---------- */
     .carousel-sec { background: var(--white); border-top: 2px solid var(--black); border-bottom: 2px solid var(--black); }
     .carousel {
       display: flex; gap: 16px;
@@ -399,7 +394,6 @@
     }
     .car-dots button.on { background: var(--teal); transform: scale(1.35); }
 
-    /* ---------- manifesto ---------- */
     .manifesto { background: var(--black); color: var(--white); padding: 72px 20px; }
     .manifesto-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 2; }
     .manifesto .stamp { color: var(--teal-l2); margin-bottom: 22px; }
@@ -415,7 +409,6 @@
       direction: rtl; text-align: left;
     }
 
-    /* ---------- quiz view ---------- */
     .quiz-hero { background: var(--teal); color: var(--white); padding: 52px 20px 46px; overflow: hidden; }
     .qh-inner { max-width: 840px; margin: 0 auto; position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
     .qh-badge {
@@ -557,7 +550,6 @@
 
     .actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
 
-    /* ---------- result ---------- */
     .result { display: none; background: var(--black); color: var(--white); padding: 56px 20px 80px; }
     .result.show { display: block; }
     .result-inner {
@@ -589,7 +581,7 @@
       display: flex; align-items: center; justify-content: center;
       transform: rotate(-4deg);
     }
-    .score-sticker .ico { width: 40px; height: 40px; color: var(--teal-l2); }
+    .score-sticker b { font-size: 2.4rem; font-weight: 900; line-height: 1; }
     .score-of { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-d2); }
     .result-title { font-size: clamp(1.5rem, 4.6vw, 2.2rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin-top: 8px; }
 
@@ -641,7 +633,6 @@
     }
     .result-cta { margin-top: 18px; }
 
-    /* ---------- footer ---------- */
     .footer { background: var(--teal-d3); color: var(--white); padding: 44px 20px 30px; text-align: center; }
     .footer .logo-slot { margin: 0 auto 14px; }
     .footer-brand { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -669,9 +660,8 @@
   <div id="app"></div>
 
   <script>
-    const REGISTER_URL = "https://forms.gle/rUKEGt4WeviLL2xV6";
+    const REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc8yohazgAyNDJa0CTDbirZriKLmSIVor3VV3F4XU9A7TO_Dg/viewform?usp=dialog";
 
-    /* ---------- stroke icon set (no emojis anywhere in the UI) ---------- */
     const ICONS = {
       clinical:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>',
       industrial:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10l5 3.5V10l5 3.5V10l6 4v7H4z"/><path d="M9 17.5h2M14 17.5h2"/></svg>',
@@ -686,7 +676,6 @@
     };
     function icon(name) { return '<span class="ico">' + (ICONS[name] || '') + '</span>'; }
 
-    /* ---------- logo loader: inlines favicon.svg, white variant via CSS ---------- */
     let LOGO_TEXT = null;
     function cleanSVG(t) {
       t = t.replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<!--[\s\S]*?-->/g, '');
@@ -754,7 +743,7 @@
         }
       },
       cosmetics: {
-        title: "Cosmetics Science",
+        title: "Cosmetics",
         iconKey: "cosmetics",
         badge: "Science · Formulation · Beauty",
         subtitle: "Emulsions, SPF and stability — the chemistry behind the shelf.",
@@ -773,7 +762,7 @@
         }
       },
       marketing: {
-        title: "Marketing & Sales",
+        title: "Marketing",
         iconKey: "marketing",
         badge: "Strategy · Growth · Impact",
         subtitle: "Positioning, detailing and the numbers behind the call.",
@@ -1021,7 +1010,7 @@
             <span class="result-stamp">SOTW 19</span>
             <span class="sec-kicker">Your result</span>
             <div class="score-row">
-              <div class="score-sticker">${icon(data.iconKey)}</div>
+              <div class="score-sticker"><b id="scoreNum">0</b></div>
               <span class="score-of">out of ${total} correct</span>
             </div>
             <h2 class="result-title" id="resultTitle"></h2>
